@@ -1,0 +1,142 @@
+# <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 16 – Định dạng khung | Nhóm 4 – 12 Anh</title>
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',Arial,sans-serif;
+    background:#FFF4B7 url('https://www.transparenttextures.com/patterns/cubes.png');
+}
+header{
+    background:linear-gradient(135deg,#000B58,#003161);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+header h1{margin:0;font-size:32px;font-weight:600;}
+header h2{margin-top:12px;font-size:48px;color:#FFD93D;text-shadow:0 4px 12px rgba(0,0,0,.5);}
+section{
+    background:white;
+    width:90%;
+    max-width:900px;
+    margin:25px auto;
+    padding:22px;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    transition:.3s;
+}
+section:hover{transform:translateY(-5px);}
+h2{color:#000B58;}
+button{
+    background:#006A67;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+button:hover{background:#003161;transform:scale(1.05);}
+.details{display:none;margin-top:15px;}
+.code{
+    background:#f4f4f4;
+    border-left:6px solid #003161;
+    padding:12px;
+    margin:12px 0;
+    font-family:Consolas,monospace;
+}
+nav.topmenu{
+    position:fixed;top:0;left:0;width:100%;
+    background:#003161cc;
+    backdrop-filter:blur(4px);
+    padding:12px 25px;
+    z-index:100;
+}
+nav.topmenu a{
+    color:white;text-decoration:none;font-weight:600;margin-right:18px;
+}
+nav.topmenu a:hover{color:#FFD93D;}
+</style>
+<script>
+function toggle(id){
+ const el=document.getElementById(id);
+ el.style.display = el.style.display==='block' ? 'none':'block';
+}
+</script>
+</head>
+<body>
+
+<nav class="topmenu">
+ <a href="#luyentap">Luyện tập</a>
+ <a href="#vd1">Vận dụng 1</a>
+ <a href="#vd2">Vận dụng 2</a>
+</nav>
+<br><br><br>
+<header>
+    <h1>Nhóm 4 – Lớp 12 Anh</h1>
+    <h2>BÀI 16: ĐỊNH DẠNG KHUNG</h2>
+</header>
+
+<!-- LUYỆN TẬP -->
+<section id="luyentap">
+<h2>1. Luyện tập</h2>
+<button onclick="toggle('lt')">Hiện / Ẩn bài làm</button>
+<div id="lt" class="details">
+
+<h3>Luyện tập 1</h3>
+<p><b>Câu hỏi:</b> Phần tử HTML có thể ẩn đi trên trang web được không? Nếu có thì dùng lệnh CSS gì?</p>
+<p><b>Trả lời:</b> Có. Ta có thể ẩn phần tử HTML bằng CSS với các thuộc tính sau:</p>
+<div class="code">display: none;   /* Ẩn hoàn toàn phần tử */
+visibility: hidden; /* Ẩn nhưng vẫn giữ không gian */</div>
+
+<h3>Luyện tập 2</h3>
+<p><b>Câu hỏi:</b> Giải thích ý nghĩa định dạng sau:</p>
+<div class="code">.test .test_more { background-color: red; }</div>
+<p><b>Trả lời:</b> Quy tắc CSS trên áp dụng cho các phần tử có class <b>test_more</b> nằm bên trong phần tử có class <b>test</b>. Khi thỏa điều kiện này, nền của phần tử <b>test_more</b> sẽ có màu đỏ.</p>
+
+</div>
+</section>
+
+<!-- VẬN DỤNG 1 -->
+<section id="vd1">
+<h2>2. Vận dụng 1</h2>
+<button onclick="toggle('vd1_ct')">Hiện / Ẩn bài làm</button>
+<div id="vd1_ct" class="details">
+<p><b>Yêu cầu:</b> Định dạng P1 khác biệt, P2 và P3 giống nhau, các đoạn còn lại giống nhau.</p>
+<p><b>Cách giải quyết:</b> Có thể sử dụng <b>id</b> cho P1 và <b>class</b> cho P2, P3.</p>
+<div class="code">/* CSS */
+#p1 { color: red; font-weight: bold; }
+.important { background: #FFF4B7; border-left: 5px solid #003161; }
+p { color: #333; }
+
+&lt;p id="p1"&gt;Đoạn P1&lt;/p&gt;
+&lt;p class="important"&gt;Đoạn P2&lt;/p&gt;
+&lt;p class="important"&gt;Đoạn P3&lt;/p&gt;</div>
+<p>Cách này giúp P1 có định dạng riêng, P2 và P3 giống nhau, các đoạn còn lại dùng định dạng mặc định.</p>
+</div>
+</section>
+
+<!-- VẬN DỤNG 2 -->
+<section id="vd2">
+<h2>3. Vận dụng 2</h2>
+<button onclick="toggle('vd2_ct')">Hiện / Ẩn bài làm</button>
+<div id="vd2_ct" class="details">
+<p><b>Câu hỏi:</b> Có thể thiết lập viền trên, dưới, trái, phải khác nhau không?</p>
+<p><b>Trả lời:</b> Có. CSS cho phép thiết lập viền từng cạnh của khung.</p>
+<div class="code">.box {
+  border-top: 4px solid red;
+  border-right: 6px dashed blue;
+  border-bottom: 3px double green;
+  border-left: 5px solid orange;
+  padding: 12px;
+}</div>
+<p>Mỗi cạnh của khung có thể có độ dày, kiểu và màu sắc khác nhau.</p>
+</div>
+</section>
+
+</body>
+</html>
